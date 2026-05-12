@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   <nav class="position-fixed z-3 top-0 start-0 end-0 bg-white">
+    <div class="container p-3 d-flex justify-content-between">
+        <div class="logo d-flex gap-2">
+            <div class="contact d-flex align-items-center justify-content-center"><i class="fa-solid fa-address-book"></i></div>
+
+            <div class="contectlogo">
+                <h1>Contact<span>Hub</span></h1>
+                <p>Smart Contact Manager</p>
+            </div>
+        </div>
+
+        <div class="information d-flex align-items-center gap-3">
+            <!-- Button trigger modal -->
+            <button type="button"  class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"> + Add Contact</button>
+
+            <span class="d-flex align-items-center justify-content-center"><i class="fa-solid fa-bell"></i> </span>
+            <span class="d-flex align-items-center justify-content-center"><i class="fa-solid fa-gear"></i> </span>
+            <img src="images/image1.jpg" alt="the user">
+        </div>
+
+    </div>
+
+   </nav>
+
+
+
+
+
+   <!-- Modal -->
+   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+               <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Contact</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+
+                <div class="modal-body">
+                <form>
+
+                    <!-- Image -->
+                    <div class="mb-3">
+                       <label class="form-label">Profile Image</label>
+                       <input type="file" id="imagePerson" class="form-control">
+                    </div>
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Full Name<span style="color: red;">*</span></label>
+                        <input id="namePerson" oninput="validateForm(this)" type="text" class="form-control" placeholder="Enter full name">
+                        <div class="alert alert-danger mt-2 d-none">enter name without numbers</div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number<span style="color: red;">*</span></label>
+                        <input type="text" oninput="validateForm(this)" id="phonePesron" class="form-control" placeholder="Enter phone">
+                        <div class="alert alert-danger mt-2 d-none">Please enter a valid Egyptian phone number</div>
+                    
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email Adress</label>
+                        <input type="email" oninput="validateForm(this)" id="mailPerson" class="form-control" placeholder="Enter name@example.com">
+                        <div class="alert alert-danger mt-2 d-none">enter coorect form of mail</div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <input type="text"  id="addressPerson" class="form-control" placeholder="Enter address">
+                    </div>
+
+                    <!-- group -->
+                    <label class="form-label">Note</label>
+                    <select class="form-select" id="groupPerson" aria-label="Default select example">
+                        <option selected>Select a group</option>
+                        <option value="1">Family</option>
+                        <option value="2">Friends</option>
+                        <option value="3">Work</option>
+                        <option value="4">school</option>
+                        <option value="5">Other</option>
+                    </select>
+
+
+                    <!-- notes -->
+                    <label class="form-label">Group</label><br>
+                    <textarea id="notePerson" cols="60"  rows="2"></textarea>
+
+
+
+                    <!-- Favorite / Emergency -->
+                    <div class="d-flex gap-3">
+                        <div class="form-check ">
+                            <input class="form-check-input shadow-none rounded-1 p-2" type="checkbox" id="favorite">
+                            <label class="form-check-label " for="favorite"><i class="fa-solid fa-star" style="color: yellow;"></i> Favorite</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input shadow-none rounded-1 p-2" type="checkbox" id="emergency">
+                            <label class="form-check-label" for="emergency"><i class="fa-solid fa-heart-pulse" style="color: red;"></i> Emergency</label>
+                        </div>
+                    </div>
+
+                </form>
+                </div>
+                <div class="modal-footer">
+                    <div class="row text-center">
+                        <div class="col-md-6 mb-md-0 mb-2">
+                            <button type="button" onclick="cancel()"  class="btn border-0 px-5 py-2 rounded-3" data-bs-dismiss="modal" style="background-color: #ddcdf8;">Cancel</button>
+                        </div>
+
+                        <div class="col-md-6">
+                            <button id="addButton" type="button" onclick="addContact()" class=" btn border-0 btn-primary px-4 py-2 rounded-3" style="background-color: #762AFD;" >Save contact</button>
+                            <button id="saveButton" type="button" onclick="updateContact()" class=" btn border-0 btn-primary px-4 py-2 rounded-3 d-none" style="background-color: #762AFD;" >Save updates</button>
+
+                        </div>
+                        <br><br>
+                        <br>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+   <section class="p-md-5 pt-5 pb-2" style="background-color: #f0f7ff; ">
+
+    <div class="container pt-5">
+        <div class="row pt-3 g-4">
+            <div class="col-lg-4 col-md-4 col-6">
+                <div class="TOTAL p-4 rounded-4 bg-white d-flex gap-3">
+                    <span class="icon d-flex align-items-center justify-content-center rounded-3"><i class="fa-solid fa-users text-white"></i></span>
+                    <div class="total">
+                        <h3 style="font-size: 12px; font-weight: 500; color: #6a7282; margin: 0;">TOTAL</h3>
+                        <span class="numberTotal" style="font-size: 24px; font-weight: 700; line-height: 24px;">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-6">
+                <div class="FAVORITES p-4 rounded-4 bg-white d-flex gap-3">
+                    <span class="icon d-flex align-items-center justify-content-center rounded-3"><i class="fa-solid fa-star text-white"></i></span>
+                    <div class="favorites">
+                        <h3 style="font-size: 12px; font-weight: 500; color: #6a7282; margin: 0;">FAVORITES</h3>
+                        <span class="numberfavorites" style="font-size: 24px; font-weight: 700; line-height: 24px;">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-6">
+                <div class="EMERGENCY p-4 rounded-4 bg-white d-flex gap-3">
+                    <span class="icon d-flex align-items-center justify-content-center rounded-3"><i class="fa-solid fa-heart-pulse  text-white"></i></span>
+                    <div class="Emergency">
+                        <h3 style="font-size: 12px; font-weight: 500; color: #6a7282; margin: 0;">EMERGENCY</h3>
+                        <span class="numberEmergency" style="font-size: 24px; font-weight: 700; line-height: 24px;">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   </section>
+
+   <section style="background-color: #f0f7ff; min-height: 100vh;">
+    <div class="container">
+        <div class="row" >
+            <div class="col-lg-9 col-md-9 col-12 "> 
+               <h3 style="font-size: 30px; font-weight: 700; margin: 0;">All Contacts</h3>
+               <p style="font-size: 14px; font-weight: 400; color: #6a7282;">Manage and organize your contacts</p>
+               <div class="input-group">
+                    <button onclick="search()" class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <input oninput="search()" id="searchInput" type="search" class="form-control" placeholder="Search by name,phine or email.....">
+                </div>
+                <div class="displayNumbers mt-4" >
+                    <div class="row g-3" id="ROWDATA">
+                        <!-- <div class="col-md-6">
+                            <div class="display p-3 rounded-4 bg-white">
+                                <div class="top d-flex gap-3">
+                                    <img style="width: 50px; height: 50px;" src="images/image1.jpg" alt="">
+                                    <div class="names">
+                                       <p class="m-0" style="font-size: 16px; font-weight: 600;">RANA HOSSAM</p>
+                                       <p class="pt-1 d-flex gap-2 align-items-center" style="font-size: 14px; font-weight: 400; color: #6a7282;"> <span class="d-flex align-items-center justify-content-center rounded-2" style="width: 22px; height: 22px; background-color: #DBEAFE;"><i class="fa-solid fa-phone text-info" style="font-size: 10px;"></i></span> 0120365840</p>
+                                    </div>
+                                </div>
+                                
+                                <p class=" d-flex gap-2" style="font-size:14px; font-weight: 400; color: #4a5565;"> <span class="d-flex align-items-center justify-content-center rounded-2 " style="width: 22px; height: 22px; background-color:#EDE9FE;"><i class="fa-solid fa-envelope" style="color: #7F22FE;"></i></span> ranahossam00@gmail.com</p>
+                                <p class=" d-flex gap-2" style="font-size:14px; font-weight: 400; color: #4a5565;"> <span class="d-flex align-items-center justify-content-center rounded-2 " style="width: 22px; height: 22px; background-color:#D0FAE5;"><i class="fa-solid fa-location-dot" style="color: rgba(0, 128, 0, 0.669);"></i></span> 6 october</p>
+
+                                <hr>
+
+                                <div class="bottoms d-flex justify-content-between">
+                                    <div class="left d-flex gap-2"> 
+                                        <button class="PHONE d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-solid fa-phone" style="color:rgba(0, 128, 0, 0.669);"></i></button>
+                                        <button class="EMAIL d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-solid fa-envelope"></i></button>
+                                    </div>
+
+                                    <div class="right d-flex gap-2">
+                                        <button class="starFavorite d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-regular fa-star" ></i></button>
+                                        <button class="HeartEmercgy d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-regular fa-heart" ></i></button>
+                                        <button class="PenEdit d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-solid fa-pen" ></i></button>
+                                        <button class="TrashDelete d-flex align-items-center justify-content-center rounded-3 border-0" style="width: 32px; height: 32px;"><i class="fa-solid fa-trash" ></i></button>
+
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+
+                
+            </div>
+
+           <div class="col-lg-3 col-md-3 col-12">
+            <div class="boxes1" style="border: 2px solid #E0E2E4;">
+                <div class="d-flex gap-2 p-2 border-bottom " style="background-color: #fff3c1; ">
+                    <span class="icon d-flex align-items-center justify-content-center rounded-3"><i class="fa-solid fa-star text-white"></i></span>
+                    <div>
+                        <h4 style="font-size: 16px; font-weight: 600; line-height: 24px; margin: 0;">Favorites</h4>
+                        <p style="font-size: 11px; font-weight: 400; color: #6a7282; line-height: 17px;">Quick access to starred contacts</p>
+                    </div>
+                </div>
+                <div id="favoriteBox"></div>
+            </div>
+
+            <div class="boxes2 mt-3" style="border: 2px solid #E0E2E4;">
+                <div class="d-flex gap-2 p-2 border-bottom " style="background-color:#FFF2F2; ">
+                    <span class="icon d-flex align-items-center justify-content-center rounded-3"><i class="fa-solid fa-heart-pulse text-white"></i></span>
+                    <div>
+                        <h4 style="font-size: 16px; font-weight: 600; line-height: 24px; margin: 0;">Emergency</h4>
+                        <p style="font-size: 11px; font-weight: 400; color: #6a7282; line-height: 17px;">Quick access to starred contacts</p>
+                    </div>
+                </div>
+                <div id="emergencyBox"></div>
+            </div>
+           </div>
+    </div>
+    </div>
+   </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

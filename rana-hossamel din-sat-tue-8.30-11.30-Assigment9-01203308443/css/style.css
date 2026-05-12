@@ -1,0 +1,185 @@
+*,*::after , *::before{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.container{
+    width: 90%;
+    margin: auto;
+}
+/* naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaav */
+nav .logo i{
+    font-size: 24px;
+    color: white;
+}
+
+nav .logo div.contact{
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background-color: #6A2FFA;
+}
+nav .logo .contectlogo h1{
+    font-size:24px;
+    font-weight:700;
+    margin: 0;
+}
+
+nav .logo .contectlogo h1 span{
+    font-size:24px;
+    font-weight:700;
+    color: #7f22fe;
+}
+
+nav .logo .contectlogo p{
+    font: size 12px;;
+    font-weight:500;
+    line-height: 16px;
+    color: #6a7282;
+}
+
+nav .information button{
+    font-size: 14;
+    font-weight: 600;
+    background-color: #7729FD;
+    transition: all 0.4s;
+}
+
+nav .information button:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 5px 5px #682ffa58;
+}
+
+nav .information i {
+    color: rgba(128, 128, 128, 0.874);
+    font-size: 18px;
+}
+
+nav .information span {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+nav .information span:hover{
+    cursor: pointer;
+    background-color: #f2f4f9;
+
+    i{
+        color: #364153;
+    }
+}
+
+
+nav .information img{
+    width: 45px;
+    border-radius: 18px;
+}
+
+.TOTAL {
+  border: 2px solid #E0E2E4;
+}
+
+.TOTAL span.icon {
+    width: 42px;
+    height: 42px;
+    background-color: #1A66FE;
+    box-shadow: 0 5px 5px #682ffa58;
+}
+
+.FAVORITES{
+  border: 2px solid #E0E2E4;
+}
+
+.FAVORITES span.icon,
+.boxes1 div span {
+    width: 42px;
+    height: 42px;
+    background-color:#FF8000;
+    box-shadow: 0 5px 5px #ff800068;
+}
+
+.EMERGENCY{
+  border: 2px solid #E0E2E4;
+}
+
+.EMERGENCY span.icon,
+.boxes2 span.icon {
+    width: 42px;
+    height: 42px;
+    background-color:#F30639;
+    box-shadow: 0 5px 5px #f3063949;
+}
+
+.displayNumbers .display{
+    border: 2px solid #E0E2E4;
+}
+
+.bottoms button.PHONE{
+    background-color:#e2fff0fd  ;
+}
+
+.bottoms button.PHONE:hover {
+   background-color: #c7ffe4 ;
+}
+
+.bottoms button.EMAIL{
+    background-color: #eeebfd;
+}
+.bottoms button.EMAIL i {
+    color: #1A66FE;
+}
+
+.bottoms button.EMAIL:hover{
+    background-color: #e4defd;
+
+    i{
+        color: #FFB900;
+    }
+}
+
+
+.bottoms .right button:hover{
+    background-color: #e6ebf6;
+}
+
+.bottoms .right button.starFavorite,
+.bottoms .right button.HeartEmercgy,
+.bottoms .right button.PenEdit,
+.bottoms .right button.TrashDelete{
+    color: gray;
+}
+
+.bottoms .right button.starFavorite:hover{
+    color: #FCCB47;
+}
+.bottoms .right button.HeartEmercgy:hover{
+    color: red;
+}
+.bottoms .right button.PenEdit:hover{
+    color: blue;
+}
+.bottoms .right button.TrashDelete:hover{
+    color: red;
+}
+
+.modal-footer{
+    display: contents;
+    flex-direction: row;
+    
+}
+
+
+
+
+
+@media (max-width: 992px) {
+    nav .information span {
+        display: none !important;
+    }
+
+    .container{
+        width: 99.8%;
+        margin: auto;
+    }
+}
